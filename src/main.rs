@@ -61,27 +61,27 @@ fn next_permutation(arr: &mut [i32]) {
 }
 
 fn main() {
-    // print!("Enter the size of the array: ");
-    // io::stdout().flush().unwrap();
+    print!("Enter the size of the array: ");
+    io::stdout().flush().unwrap();
 
-    // let mut buf: String = String::new();
-    // io::stdin().read_line(&mut buf).unwrap();
+    let mut buf: String = String::new();
+    io::stdin().read_line(&mut buf).unwrap();
 
-    // let size: usize = if let Ok(x) = buf.trim().parse() {x} else {0};
-    // let mut arr: Vec<i32> = vec![0; size];
+    let size: usize = if let Ok(x) = buf.trim().parse() {x} else {0};
+    let mut arr: Vec<i32> = vec![0; size];
 
-    // println!("Enter the value elements of array bellow");
+    println!("Enter the value elements of array bellow");
 
-    // for xi in 0..size {
-    //     buf.clear();
-    //     io::stdin().read_line(&mut buf).unwrap();
+    for xi in 0..size {
+        buf.clear();
+        io::stdin().read_line(&mut buf).unwrap();
 
-    //     let element: i32 = if let Ok(xb) = buf.trim().parse() {xb} else {0};
+        let element: i32 = if let Ok(xb) = buf.trim().parse() {xb} else {0};
 
-    //     arr[xi] = element;
-    // }
+        arr[xi] = element;
+    }
 
-    let mut arr: Vec<i32> = vec![1, 3, 2];
+    // let mut arr: Vec<i32> = vec![1, 3, 2];
 
     println!("Before Next Permutation: {:?}", arr);
 
@@ -89,3 +89,16 @@ fn main() {
 
     println!("After Next Permutation: {:?}", arr)
 }
+
+//pivot is the first smaller number counted from backward after which next numbers are greater 
+//Ex: [1, 5, 8, 4, 7, 6, 5, 3, 1] "4" is the pivot because it is smaller than both "8" and "7"
+//              ^
+//next check if the any other number from backward is greater than pivot if it is then swap both numbers
+// Ex: [1, 5, 8, 4, 7, 6, 5, 3, 1] there "5" is greater than pivot "4" so "5" and "4" swap;
+//                        ^
+// new list [1, 5, 8, 5, 7, 6, 4, 3, 1] noticed "4" and "5" swapped places
+//                    ^        ^
+// [1, 5, 8, 5, 7, 6, 4, 3, 1] now reverse from pivot index + 1 in this case it is "index number 4" that means from
+//              ^
+// "7" -> "1" will be reversed and the new array will be [1, 5, 8, 5, 1, 3, 4, 6, 7]
+// This will only work if there is next premutation if given is last then permutation then just reverse the given list
